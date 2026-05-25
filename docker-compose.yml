@@ -1,0 +1,37 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: toolworkshop-backend
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      LANG: ${LANG:-zh_CN.UTF-8}
+      LC_ALL: ${LC_ALL:-zh_CN.UTF-8}
+      APP_JOBS_ROOT: /tmp/toolworkshop/jobs
+      JOB_TTL_SECONDS: ${JOB_TTL_SECONDS:-600}
+      CLEANUP_INTERVAL_SECONDS: ${CLEANUP_INTERVAL_SECONDS:-60}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-300}
+      MAX_CONCURRENT_JOBS: ${MAX_CONCURRENT_JOBS:-2}
+
+  caddy:
+    image: caddy:2.8-alpine
+    container_name: toolworkshop-caddy
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      CADDY_EMAIL: ${CADDY_EMAIL:-admin@toolworkshop.net}
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./frontend:/srv:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

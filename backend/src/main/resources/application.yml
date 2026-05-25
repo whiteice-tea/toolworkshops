@@ -1,0 +1,14 @@
+server:
+  port: 8080
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: ${MAX_UPLOAD_MB:300}MB
+      max-request-size: ${MAX_UPLOAD_MB:300}MB
+
+app:
+  jobs-root: ${APP_JOBS_ROOT:/tmp/toolworkshop/jobs}
+  job-ttl-seconds: ${JOB_TTL_SECONDS:600}
+  cleanup-interval-seconds: ${CLEANUP_INTERVAL_SECONDS:60}
+  max-concurrent-jobs: ${MAX_CONCURRENT_JOBS:2}

@@ -1,0 +1,25 @@
+# Local environment file
+.env
+
+# Caddy local data dirs if manually created
+caddy_data/
+caddy_config/
+
+# Java build outputs
+backend/target/
+
+# Python/Node leftovers
+__pycache__/
+*.pyc
+node_modules/
+
+# Local brainstorming / agent scratch files
+.superpowers/
+{}
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
