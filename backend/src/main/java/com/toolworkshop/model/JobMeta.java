@@ -1,6 +1,11 @@
 package com.toolworkshop.model;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 public class JobMeta {
     private String jobId;
@@ -10,8 +15,9 @@ public class JobMeta {
     private JobStatus status;
     private String message;
     private String token;
-    private String inputFilename;
-    private String inputPath;
+    private List<InputFileMeta> inputFiles = new ArrayList<>();
+    private Map<String, Object> params = new LinkedHashMap<>();
+    private JobResultMode resultMode;
     private String outputPath;
     private String outputFilename;
     private Instant createdAt;
@@ -74,20 +80,44 @@ public class JobMeta {
         this.token = token;
     }
 
+    public List<InputFileMeta> getInputFiles() {
+        return Collections.unmodifiableList(inputFiles);
+    }
+
+    public void setInputFiles(List<InputFileMeta> inputFiles) {
+        this.inputFiles = inputFiles == null ? new ArrayList<>() : new ArrayList<>(inputFiles);
+    }
+
+    public Map<String, Object> getParams() {
+        return Collections.unmodifiableMap(params);
+    }
+
+    public void setParams(Map<String, Object> params) {
+        this.params = params == null ? new LinkedHashMap<>() : new LinkedHashMap<>(params);
+    }
+
+    public JobResultMode getResultMode() {
+        return resultMode;
+    }
+
+    public void setResultMode(JobResultMode resultMode) {
+        this.resultMode = resultMode;
+    }
+
     public String getInputFilename() {
-        return inputFilename;
+        return inputFiles.isEmpty() ? null : inputFiles.get(0).getOriginalFilename();
     }
 
     public void setInputFilename(String inputFilename) {
-        this.inputFilename = inputFilename;
+        firstInputFile().setOriginalFilename(inputFilename);
     }
 
     public String getInputPath() {
-        return inputPath;
+        return inputFiles.isEmpty() ? null : inputFiles.get(0).getPath();
     }
 
     public void setInputPath(String inputPath) {
-        this.inputPath = inputPath;
+        firstInputFile().setPath(inputPath);
     }
 
     public String getOutputPath() {
@@ -128,5 +158,12 @@ public class JobMeta {
 
     public void setExpiresAt(Instant expiresAt) {
         this.expiresAt = expiresAt;
+    }
+
+    private InputFileMeta firstInputFile() {
+        if (inputFiles.isEmpty()) {
+            inputFiles.add(new InputFileMeta());
+        }
+        return inputFiles.get(0);
     }
 }

@@ -16,9 +16,9 @@
     homeBrandTitle: "ToolWorkshop 导航",
     homeBrandSub: "文档、视频、音频转换工具箱",
     homeHeroKicker: "热门工具",
-    homeHeroTitle: "用工具，查文档，看博客。",
+    homeHeroTitle: "用工具，查说明，完成转换。",
     homeHeroDesc:
-      "ToolWorkshop 把文件转换工具、帮助文档和开发者博客分开展示。选择文档、视频或音频工具，上传文件后等待任务完成并下载结果。",
+      "ToolWorkshop 把文件转换工具、工具说明和结果规则分开展示。选择文档、视频或音频工具，上传文件后等待任务完成并下载结果。",
     homePrimaryCta: "打开转换中心",
     homeSecondaryCta: "查看支持格式",
     homeSideHot: "热门工具",

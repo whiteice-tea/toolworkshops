@@ -10,6 +10,7 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 @Component
 public class FfmpegConverter {
@@ -90,5 +91,59 @@ public class FfmpegConverter {
 
         command.add(outputPath.toString());
         return command;
+    }
+
+    public static List<String> videoReverseCommand(Path inputPath, Path outputPath, boolean keepAudio, String preset) {
+        List<String> command = new ArrayList<>();
+        command.add("ffmpeg");
+        command.add("-y");
+        command.add("-i");
+        command.add(inputPath.toString());
+        command.add("-vf");
+        command.add("reverse");
+        if (keepAudio) {
+            command.add("-af");
+            command.add("areverse");
+        } else {
+            command.add("-an");
+        }
+        command.add("-preset");
+        command.add(preset);
+        command.add(outputPath.toString());
+        return command;
+    }
+
+    public static List<String> audioCutCommand(Path inputPath, Path outputPath, double startSeconds, double endSeconds) {
+        return List.of(
+            "ffmpeg",
+            "-y",
+            "-ss",
+            String.valueOf(startSeconds),
+            "-to",
+            String.valueOf(endSeconds),
+            "-i",
+            inputPath.toString(),
+            outputPath.toString()
+        );
+    }
+
+    public static String audioSpeedFilter(double speed) {
+        List<String> filters = new ArrayList<>();
+        double remaining = speed;
+        while (remaining > 2.0) {
+            filters.add("atempo=2.0");
+            remaining = remaining / 2.0;
+        }
+        while (remaining < 0.5) {
+            filters.add("atempo=0.5");
+            remaining = remaining / 0.5;
+        }
+        filters.add("atempo=" + trimDouble(remaining));
+        return String.join(",", filters);
+    }
+
+    private static String trimDouble(double value) {
+        String text = String.format(Locale.ROOT, "%.6f", value);
+        return text.replaceAll("0+$", "").replaceAll("\\.$", "");
     }
 }

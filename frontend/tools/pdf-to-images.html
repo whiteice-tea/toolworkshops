@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN" data-page-type="TOOL_DOC_PAGE" data-ad-eligible="true">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ToolWorkshop - PDF 文件页面图片化</title>
+    <meta name="description" content="PDF 文件页面图片化工具说明，支持在线把 PDF 页面导出为 PNG 图片并打包下载。" />
+    <link rel="canonical" href="https://toolworkshop.net/tools/pdf-to-images.html" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=1" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=20260605-content" />
+  </head>
+  <body data-tool-id="pdf-to-images">
+    <div class="global-lang-switch" data-global-lang-switch aria-label="语言">
+      <button class="global-lang-switch__btn" type="button" data-lang-choice="zh">中</button>
+    </div>
+    <main class="marketing-page toolsite-page">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <div class="brand-logo">TW</div>
+          <div>
+            <h1>工具说明</h1>
+            <p>中文工具文档</p>
+          </div>
+        </div>
+        <nav class="topnav">
+          <a href="/">首页</a>
+          <a class="is-active" href="/tools.html">工具</a>
+          <a href="/run.html?tool=pdf-to-images" data-tool-run>开始转换</a>
+          <a href="/result.html">结果规则</a>
+        </nav>
+      </header>
+
+      <section class="hub-hero toolsite-hero">
+        <h2 data-tool-title>PDF 文件页面图片化</h2>
+        <p data-tool-desc>把 PDF 的每一页导出为 PNG 图片，适合做页面预览、资料拆分和图片归档。</p>
+        <div class="cta-row">
+          <a class="primary-link" href="/run.html?tool=pdf-to-images" data-tool-run>开始使用</a>
+          <a class="ghost-link" href="/tools.html">返回工具目录</a>
+        </div>
+      </section>
+
+      <section class="tool-board tool-board--full">
+        <div class="content-grid">
+          <article class="content-card">
+            <h3>支持格式</h3>
+            <p data-tool-formats>pdf</p>
+          </article>
+          <article class="content-card">
+            <h3>参数说明</h3>
+            <ul class="link-list" data-tool-params>
+              <li>清晰度 DPI：72 到 300，默认 144，数值越高图片越清晰也越大。</li>
+              <li>输出格式：当前导出 PNG 图片。</li>
+              <li>文件数量：可一次上传多个 PDF，单次任务最多 20 个。</li>
+            </ul>
+          </article>
+          <article class="content-card">
+            <h3>输出结果</h3>
+            <p data-tool-result>输出 ZIP 压缩包，里面包含按 PDF 和页码命名的 PNG 图片。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card flow-card">
+        <div class="section-head">
+          <h3>使用步骤</h3>
+          <a href="/run.html?tool=pdf-to-images" data-tool-run>开始使用</a>
+        </div>
+        <ol class="guide-list">
+          <li>选择一个或多个 PDF 文件。</li>
+          <li>设置导出 DPI，默认值适合一般预览。</li>
+          <li>创建任务并等待页面渲染完成。</li>
+          <li>下载 ZIP 压缩包并解压查看图片。</li>
+        </ol>
+      </section>
+
+      <section class="card flow-card tool-doc-detail">
+        <h3>适合场景</h3>
+        <ul class="guide-list">
+          <li>把 PDF 每一页导出成 PNG，方便插入文章、PPT、网页后台或图片编辑工具。</li>
+          <li>需要预览、标注或分享单页内容时，可以把整份 PDF 拆成逐页图片。</li>
+          <li>把不可直接上传 PDF 的平台材料转换成图片格式，例如封面、说明页或表单截图。</li>
+        </ul>
+        <h3>参数建议</h3>
+        <ul class="guide-list">
+          <li>96 DPI 适合快速预览；144 DPI 适合大多数网页和文档场景；200/300 DPI 更适合清晰截图或打印前检查。</li>
+          <li>DPI 越高，图片越清晰，ZIP 文件也会更大，处理时间也会变长。</li>
+          <li>如果 PDF 页数很多，建议先用推荐 DPI 验证效果，再决定是否导出更高清版本。</li>
+        </ul>
+        <h3>常见问题</h3>
+        <div class="faq-list">
+          <h4>导出的图片顺序怎么判断？</h4>
+          <p>ZIP 中的图片会按 PDF 页码顺序命名，下载后可以按文件名排序查看。</p>
+          <h4>能导出 JPG 吗？</h4>
+          <p>当前运行页固定输出 PNG，优先保证文字和线条清晰。后续如果需要可再增加 JPG 输出。</p>
+          <h4>为什么导出很慢？</h4>
+          <p>页数、页面复杂度和 DPI 都会影响渲染时间。高清、多页 PDF 会明显更久。</p>
+        </div>
+      </section>
+
+      <section class="card flow-card tool-doc-note">
+        <h3>隐私与结果清理</h3>
+        <p>上传文件只用于本次处理任务。请在任务完成后及时下载结果，结果文件会按站点结果规则保留并清理；处理包含合同、证件或内部资料的 PDF 前请先确认内容是否适合上传。</p>
+      </section>
+
+      <footer class="site-footer">
+        <a href="/tools.html">工具</a>
+        <a href="/result.html">结果规则</a>
+        <a href="/privacy-zh.html">隐私政策</a>
+        <a href="/terms-zh.html">服务条款</a>
+        <a href="/cookies-zh.html">Cookie 政策</a>
+        <button class="link-btn" type="button" data-open-cookie-settings>Cookie 设置</button>
+      </footer>
+    </main>
+    <script src="/assets/js/consent.js?v=20260605-ads-policy"></script>
+    <script src="/assets/js/tools-config.js?v=20260605-content"></script>
+    <script src="/assets/js/tool-doc.js?v=20260605-content"></script>
+    <script src="/assets/js/lang-switcher.js?v=20260526-tools"></script>
+  </body>
+</html>
