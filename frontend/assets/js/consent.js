@@ -11,6 +11,7 @@
     source: "local",
     version: VERSION,
   };
+  const DEFAULT_ADSENSE_CLIENT = "ca-pub-4662394513426267";
 
   const CMP_VENDOR_ID_GOOGLE = 755;
   const PAGE_TYPES = Object.freeze({
@@ -207,10 +208,11 @@
       window.gtag("config", window.TW_GA_MEASUREMENT_ID, { anonymize_ip: true });
     }
 
-    // Optional hook: define AdSense client id on window before consent.js
-    if (pref.ads && window.TW_ADSENSE_CLIENT && isAdEligiblePage()) {
-      loadScriptOnce("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", {
-        "data-ad-client": window.TW_ADSENSE_CLIENT,
+    const adsenseClient = window.TW_ADSENSE_CLIENT || DEFAULT_ADSENSE_CLIENT;
+    if (pref.ads && adsenseClient && isAdEligiblePage()) {
+      const adsenseSrc =
+        `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsenseClient)}`;
+      loadScriptOnce(adsenseSrc, {
         crossorigin: "anonymous",
       });
     }
